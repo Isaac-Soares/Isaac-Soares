@@ -4,7 +4,7 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=VT323&size=32&pause=1000&color=4AF626&center=true&vCenter=true&width=600&lines=Hi%2C+I'm+Isaac+%F0%9F%91%8B;Computer+Science+%40+CEUB;I+turned+my+portfolio+into+a+3D+room;Always+learning%2C+always+shipping." alt="Hi, I'm Isaac. Always learning, always shipping." />
 
-[![Portfolio](https://img.shields.io/badge/▶_Explore_my_3D_portfolio-4AF626?style=for-the-badge&logoColor=black)](https://isaacos.netlify.app)
+[![Portfolio](https://img.shields.io/badge/%E2%96%B6_Explore_my_3D_portfolio-4AF626?style=for-the-badge&logoColor=black)](https://isaacos.netlify.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/isaac-faria-soares/)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:isaacfariasoares@gmail.com)
 
@@ -102,7 +102,7 @@ Architecture highlights:
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=16&pause=1500&color=4AF626&center=true&vCenter=true&width=600&lines=📚+Object-Oriented+Java+%40+Alura;🐍+Advanced+Python+%7C+OOP+%26+APIs;🌐+Deepening+JavaScript+fundamentals;🔧+Git+%26+GitHub+best+practices;🏗️+Clean+architecture+patterns" alt="Currently Learning" />
+<img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=16&pause=1500&color=4AF626&center=true&vCenter=true&width=600&lines=%F0%9F%93%9A+Object-Oriented+Java+%40+Alura;%F0%9F%90%8D+Advanced+Python+%7C+OOP+%26+APIs;%F0%9F%8C%90+Deepening+JavaScript+fundamentals;%F0%9F%94%A7+Git+%26+GitHub+best+practices;%F0%9F%8F%97%EF%B8%8F+Clean+architecture+patterns" alt="Currently Learning" />
 
 </div>
 
