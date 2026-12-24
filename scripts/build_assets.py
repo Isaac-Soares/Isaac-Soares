@@ -4,6 +4,7 @@ Everything is plain SVG + CSS: no external services, fonts or scripts.
 Usage: python scripts/build_assets.py
        python scripts/build_assets.py --avatar render.png   (rebuilds the pixel avatar, needs Pillow)
 """
+import base64
 import json
 import sys
 import textwrap
@@ -13,6 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 AVATAR = Path(__file__).with_name("avatar.json")
+PHOTOS = Path(__file__).with_name("photos")
+
+# Pictures that take turns in the terminal: file and the caption under it
+FRAMES = [("3d", "isaac.glb"), ("pixel", "isaac_pixel.png"), ("real", "isaac.jpg")]
 
 GREEN, INK, DIM, BG, BAR = "#4af626", "#e6f2e2", "#8fa396", "#080d0a", "#101a13"
 MONO = "ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
@@ -82,11 +87,40 @@ def pixel_text(text, x, y, cell):
     return runs(rows, x, y, cell, lambda c: GREEN if c == "1" else None)
 
 
+def slideshow(x, y, size, hold=4.3, wipe=0.7, delay=4):
+    """Pictures wiped in from top to bottom by a green scan line. Returns (css, svg)."""
+    n, total = len(FRAMES), len(FRAMES) * (hold + wipe)
+    pct = lambda s: f"{s / total * 100:.2f}%"
+    start = [i * (hold + wipe) + hold for i in range(n)]  # when each wipe begins
+    timing = f"{total:g}s linear {delay}s infinite both"
+    hidden, shown, gone = "inset(0 0 100% 0)", "inset(0 0 0 0)", "inset(100% 0 0 0)"
+    css, svg = [], []
+    for i, (name, caption) in enumerate(FRAMES):
+        data = base64.b64encode((PHOTOS / f"{name}.jpg").read_bytes()).decode()
+        svg.append(f'<image class="f{i}" x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/jpeg;base64,{data}"/>')
+        a = start[i - 1] + wipe / 2 if i else 0
+        b = start[i] + wipe / 2
+        first = f"{pct(b)} {{ opacity: 0; }} {pct(start[-1] + wipe / 2)} {{ opacity: 1; }}" if i == 0 else f"{pct(a)} {{ opacity: 1; }} {pct(b)} {{ opacity: 0; }}"
+        css.append(f".c{i} {{ animation: c{i} {total:g}s steps(1) {delay}s infinite both; }} @keyframes c{i} {{ 0% {{ opacity: {int(i == 0)}; }} {first} }}")
+        if i:
+            css.append(f".f{i} {{ animation: f{i} {timing}; }} @keyframes f{i} {{ 0%, {pct(start[i - 1])} {{ clip-path: {hidden}; }} "
+                       f"{pct(start[i - 1] + wipe)}, {pct(start[-1])} {{ clip-path: {shown}; }} 100% {{ clip-path: {gone}; }} }}")
+    scan = "".join(f"{pct(s)} {{ opacity: 0; transform: translateY(0); }} {pct(s + .01)} {{ opacity: 1; transform: translateY(0); }} "
+                   f"{pct(s + wipe - .01)} {{ opacity: 1; transform: translateY({size}px); }} {pct(s + wipe)} {{ opacity: 0; transform: translateY({size}px); }} " for s in start)
+    css.append(f".scan {{ animation: scan {timing}; }} @keyframes scan {{ 0% {{ opacity: 0; }} {scan} }}")
+    still = ", ".join([".scan"] + [f".{k}{i}" for i in range(1, n) for k in "fc"])
+    css.append(f"@media (prefers-reduced-motion: reduce) {{ .c0 {{ animation: none; }} {still} {{ animation: none; opacity: 0; }} }}")
+    svg.append(f'<rect class="scan" x="{x}" y="{y - 2}" width="{size}" height="4" fill="#b9ff9f" opacity="0"/>')
+    return "\n".join(css), "".join(svg)
+
+
 def terminal():
     W, H = 840, 452
     avatar = json.loads(AVATAR.read_text())
     size = len(avatar["rows"])
     cell = 252 / size
+    slides_css, slides = slideshow(28, 76, 252)
+    captions = "".join(f'<text class="c{i}" x="28" y="354" fill="{DIM}"><tspan fill="{GREEN}">❯</tspan> {c}</text>' for i, (_, c) in enumerate(FRAMES))
     face = runs(avatar["rows"], 28, 76, cell, lambda c: avatar["palette"].get(c))
     x = 310
     step = lambda i: f'class="in" style="animation-delay:{i:.2f}s"'
@@ -106,6 +140,7 @@ text {{ font: 15.5px {MONO}; }}
 @keyframes in {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
 @keyframes blink {{ 50% {{ opacity: 0; }} }}
 @media (prefers-reduced-motion: reduce) {{ .in, .cursor {{ animation: none; }} }}
+{slides_css}
 </style>
 <defs>
 <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a45ff"/><stop offset=".5" stop-color="#33257d"/><stop offset="1" stop-color="#15122e"/></linearGradient>
@@ -119,8 +154,8 @@ text {{ font: 15.5px {MONO}; }}
 <circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
 <text x="{W / 2}" y="23" fill="{DIM}" text-anchor="middle">isaac@isaacos: ~</text>
 <text x="28" y="62" fill="{DIM}"><tspan fill="{GREEN}">isaac@isaacos</tspan>:~$ <tspan fill="{INK}">neofetch</tspan></text>
-<g {step(0.5)}><g clip-path="url(#photo)"><rect x="28" y="76" width="252" height="252" fill="url(#room)"/>{face}<rect x="28" y="76" width="252" height="252" fill="url(#scan)"/></g>
-<rect x="28" y="76" width="252" height="252" rx="8" fill="none" stroke="{GREEN}" stroke-opacity=".45"/></g>
+<g {step(0.5)}><g clip-path="url(#photo)"><rect x="28" y="76" width="252" height="252" fill="url(#room)"/>{face}{slides}<rect x="28" y="76" width="252" height="252" fill="url(#scan)"/></g>
+<rect x="28" y="76" width="252" height="252" rx="8" fill="none" stroke="{GREEN}" stroke-opacity=".45"/>{captions}</g>
 <g {step(0.9)}>{pixel_text("ISAAC SOARES", x, 86, 7)}</g>
 <rect {step(1.2)} x="{x}" y="152" width="497" height="1" fill="{GREEN}" opacity=".35"/>
 {"".join(lines)}
