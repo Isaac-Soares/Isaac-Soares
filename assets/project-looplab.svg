@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 186" width="400" height="186" role="img" aria-label="LoopLab, Web app. Python practice in the browser: 8 tracks, 41 exercises and automatic tests that run your code. Stack: JavaScript, Pyodide, Python">
+<style>text { font: 13.5px ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; } .t { font-size: 18px; font-weight: 700; } .s { font-size: 12px; }</style>
+<clipPath id="c"><rect x="1" y="1" width="398" height="184" rx="10"/></clipPath>
+<g clip-path="url(#c)"><rect width="400" height="186" fill="#080d0a"/><rect width="400" height="4" fill="#36e3ff"/></g>
+<rect x="1" y="1" width="398" height="184" rx="10" fill="none" stroke="#36e3ff" stroke-opacity=".45"/>
+<text x="20" y="36" class="t" fill="#e6f2e2">LoopLab</text>
+<text x="20" y="57" class="s" fill="#36e3ff">Web app</text>
+<text x="20" y="84" fill="#8fa396">Python practice in the browser: 8 tracks, 41</text><text x="20" y="104" fill="#8fa396">exercises and automatic tests that run your</text><text x="20" y="124" fill="#8fa396">code.</text><rect x="20" y="146" width="91" height="22" rx="4" fill="#36e3ff" fill-opacity=".13" stroke="#36e3ff" stroke-opacity=".5"/><text x="65.5" y="161" text-anchor="middle" fill="#e6f2e2" class="s">JavaScript</text><rect x="119" y="146" width="69.1" height="22" rx="4" fill="#36e3ff" fill-opacity=".13" stroke="#36e3ff" stroke-opacity=".5"/><text x="153.55" y="161" text-anchor="middle" fill="#e6f2e2" class="s">Pyodide</text><rect x="196.1" y="146" width="61.8" height="22" rx="4" fill="#36e3ff" fill-opacity=".13" stroke="#36e3ff" stroke-opacity=".5"/><text x="227" y="161" text-anchor="middle" fill="#e6f2e2" class="s">Python</text>
+</svg>

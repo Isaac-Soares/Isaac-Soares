@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 186" width="400" height="186" role="img" aria-label="FitTrack, Full stack · team of 3. Workout and progress tracker with its own REST API for personal trainers. Stack: Django, DRF, PostgreSQL">
+<style>text { font: 13.5px ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; } .t { font-size: 18px; font-weight: 700; } .s { font-size: 12px; }</style>
+<clipPath id="c"><rect x="1" y="1" width="398" height="184" rx="10"/></clipPath>
+<g clip-path="url(#c)"><rect width="400" height="186" fill="#080d0a"/><rect width="400" height="4" fill="#ff7a59"/></g>
+<rect x="1" y="1" width="398" height="184" rx="10" fill="none" stroke="#ff7a59" stroke-opacity=".45"/>
+<text x="20" y="36" class="t" fill="#e6f2e2">FitTrack</text>
+<text x="20" y="57" class="s" fill="#ff7a59">Full stack · team of 3</text>
+<text x="20" y="84" fill="#8fa396">Workout and progress tracker with its own</text><text x="20" y="104" fill="#8fa396">REST API for personal trainers.</text><rect x="20" y="146" width="61.8" height="22" rx="4" fill="#ff7a59" fill-opacity=".13" stroke="#ff7a59" stroke-opacity=".5"/><text x="50.9" y="161" text-anchor="middle" fill="#e6f2e2" class="s">Django</text><rect x="89.8" y="146" width="39.9" height="22" rx="4" fill="#ff7a59" fill-opacity=".13" stroke="#ff7a59" stroke-opacity=".5"/><text x="109.75" y="161" text-anchor="middle" fill="#e6f2e2" class="s">DRF</text><rect x="137.7" y="146" width="91" height="22" rx="4" fill="#ff7a59" fill-opacity=".13" stroke="#ff7a59" stroke-opacity=".5"/><text x="183.2" y="161" text-anchor="middle" fill="#e6f2e2" class="s">PostgreSQL</text>
+</svg>

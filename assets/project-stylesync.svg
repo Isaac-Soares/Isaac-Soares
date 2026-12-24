@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 186" width="400" height="186" role="img" aria-label="StyleSync API, Back-end. Product and stock API with JWT auth, CSV import and tests, on the Application Factory pattern. Stack: Flask, MongoDB, JWT, Pytest">
+<style>text { font: 13.5px ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; } .t { font-size: 18px; font-weight: 700; } .s { font-size: 12px; }</style>
+<clipPath id="c"><rect x="1" y="1" width="398" height="184" rx="10"/></clipPath>
+<g clip-path="url(#c)"><rect width="400" height="186" fill="#080d0a"/><rect width="400" height="4" fill="#00adb5"/></g>
+<rect x="1" y="1" width="398" height="184" rx="10" fill="none" stroke="#00adb5" stroke-opacity=".45"/>
+<text x="20" y="36" class="t" fill="#e6f2e2">StyleSync API</text>
+<text x="20" y="57" class="s" fill="#00adb5">Back-end</text>
+<text x="20" y="84" fill="#8fa396">Product and stock API with JWT auth, CSV</text><text x="20" y="104" fill="#8fa396">import and tests, on the Application Factory</text><text x="20" y="124" fill="#8fa396">pattern.</text><rect x="20" y="146" width="54.5" height="22" rx="4" fill="#00adb5" fill-opacity=".13" stroke="#00adb5" stroke-opacity=".5"/><text x="47.25" y="161" text-anchor="middle" fill="#e6f2e2" class="s">Flask</text><rect x="82.5" y="146" width="69.1" height="22" rx="4" fill="#00adb5" fill-opacity=".13" stroke="#00adb5" stroke-opacity=".5"/><text x="117.05" y="161" text-anchor="middle" fill="#e6f2e2" class="s">MongoDB</text><rect x="159.6" y="146" width="39.9" height="22" rx="4" fill="#00adb5" fill-opacity=".13" stroke="#00adb5" stroke-opacity=".5"/><text x="179.55" y="161" text-anchor="middle" fill="#e6f2e2" class="s">JWT</text><rect x="207.5" y="146" width="61.8" height="22" rx="4" fill="#00adb5" fill-opacity=".13" stroke="#00adb5" stroke-opacity=".5"/><text x="238.4" y="161" text-anchor="middle" fill="#e6f2e2" class="s">Pytest</text>
+</svg>
